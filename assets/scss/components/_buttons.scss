@@ -1,0 +1,11 @@
+.btn {
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-dark);
+  --bs-btn-hover-border-color: var(--color-primary-dark);
+}

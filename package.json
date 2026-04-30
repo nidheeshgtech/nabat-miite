@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "scss": "sass assets/scss/style.scss assets/css/style.css --style=expanded",
+    "scss:watch": "sass --watch assets/scss/style.scss:assets/css/style.css --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.77.8"
+  }
+}

@@ -1,0 +1,56 @@
+@use "sass:map";
+@use "variables" as *;
+
+@mixin media-down($breakpoint) {
+  @media (max-width: calc(map.get($breakpoints, $breakpoint) - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin media-up($breakpoint) {
+  @media (min-width: map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin media-between($min-breakpoint, $max-breakpoint) {
+  @media (min-width: map.get($breakpoints, $min-breakpoint)) and (max-width: calc(map.get($breakpoints, $max-breakpoint) - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @include media-down("md") {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @include media-between("md", "lg") {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @include media-between("lg", "xxl") {
+    @content;
+  }
+}
+
+@mixin large-desktop {
+  @include media-up("xxl") {
+    @content;
+  }
+}
+
+@mixin text-style($size, $weight: "regular", $line-height: 1.5) {
+  font-size: $size;
+  font-weight: map.get($font-weights, $weight);
+  line-height: $line-height;
+  letter-spacing: 0;
+}
+
+@mixin focus-ring {
+  outline: 3px solid rgba($primary, 0.24);
+  outline-offset: 3px;
+}

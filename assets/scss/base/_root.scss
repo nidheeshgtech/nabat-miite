@@ -1,0 +1,30 @@
+@use "../abstracts/variables" as *;
+
+:root {
+  --font-primary: #{$font-primary};
+
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  --container-wide: #{$container-wide};
+  --section-padding-y: #{$section-padding-y};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --shadow-soft: #{$shadow-soft};
+
+  --bs-body-font-family: var(--font-primary);
+  --bs-body-color: var(--color-ink);
+  --bs-body-bg: var(--color-white);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 23, 107, 76;
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: var(--color-primary-dark);
+  --bs-border-radius: var(--radius-md);
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --section-padding-y: #{$section-padding-y-mobile};
+  }
+}

@@ -1,0 +1,243 @@
+@use "../abstracts/mixins" as *;
+
+.scale-section {
+  background: #f6f3ec;
+  padding: 80px 0;
+
+  @include tablet {
+    padding: 64px 0;
+  }
+
+  @include mobile {
+    padding: 48px 0;
+  }
+}
+
+.scale-section__inner {
+  margin: 0 auto;
+}
+
+.scale-section__heading {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 380px);
+  align-items: start;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+  margin-inline: 0;
+  margin-bottom: 48px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+}
+
+.scale-section__title {
+  margin: 0;
+  color: #14231b;
+  font-size: clamp(4rem, 4.58vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  @include mobile {
+    font-size: clamp(3.2rem, 15vw, 4.5rem);
+    letter-spacing: 0;
+  }
+}
+
+.scale-section__copy {
+  margin: 0;
+  color: #14231b;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+
+  span {
+    color: #b8704a;
+  }
+
+  @include mobile {
+    font-size: 22px;
+    line-height: 1.12;
+  }
+}
+
+.scale-section__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-inline: 0;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.video-card__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(178, 206, 201, 0.18), transparent 34%),
+    #fcffff;
+  aspect-ratio: 764 / 500;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(30, 58, 43, 0.06);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+.video-card__iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(100% * 1.527));
+  height: max(100%, calc(100% / 1.527));
+  border: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.35s ease;
+}
+
+.video-card.has-video {
+  .video-card__iframe {
+    opacity: 1;
+  }
+
+  .video-card__play {
+    opacity: 0;
+  }
+}
+
+.video-card__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: #1e3a2b;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 19px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 14px solid var(--color-white);
+  }
+}
+
+.video-card:hover .video-card__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-card h3 {
+  max-width: 681px;
+  margin: 0;
+  color: #14231b;
+  font-size: clamp(2rem, 2.08vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+
+  @include mobile {
+    font-size: 1.85rem;
+  }
+}
+
+.connect-section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 440px;
+  padding: 80px 0;
+  background: #efeae0;
+  text-align: center;
+}
+
+.connect-section__row {
+  justify-content: center;
+  width: 100%;
+  margin-inline: 0;
+}
+
+.connect-section__pattern {
+  position: absolute;
+  width: min(760px, 120vw);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  opacity: 0.32;
+  background:
+    repeating-radial-gradient(ellipse at 50% 50%, transparent 0 42px, rgba(178, 206, 201, 0.52) 43px 44px, transparent 45px 76px);
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+.connect-section__content {
+  position: relative;
+  z-index: 1;
+  width: min(548px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.connect-section__title {
+  margin: 0;
+  color: #14231b;
+  font-size: clamp(4rem, 4.58vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  @include mobile {
+    font-size: clamp(3.2rem, 15vw, 4.5rem);
+    letter-spacing: 0;
+  }
+}
+
+.connect-section__copy {
+  margin: 0;
+  color: #14231b;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+
+  span {
+    color: #b8704a;
+  }
+
+  @include mobile {
+    font-size: 22px;
+    letter-spacing: 0;
+  }
+}
+
+.connect-section__button {
+  margin-top: 16px;
+}
