@@ -85,7 +85,7 @@
   letter-spacing: -0.03em;
 
   @include mobile {
-    font-size: clamp(3.2rem, 15vw, 4.5rem);
+    font-size: 40px;
     letter-spacing: 0;
   }
 }

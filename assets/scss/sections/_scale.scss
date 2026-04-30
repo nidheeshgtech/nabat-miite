@@ -43,7 +43,7 @@
   letter-spacing: -0.03em;
 
   @include mobile {
-    font-size: clamp(3.2rem, 15vw, 4.5rem);
+    font-size: 40px;
     letter-spacing: 0;
   }
 }
@@ -162,7 +162,7 @@
   line-height: 1.1;
 
   @include mobile {
-    font-size: 1.85rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -215,7 +215,7 @@
   letter-spacing: -0.03em;
 
   @include mobile {
-    font-size: clamp(3.2rem, 15vw, 4.5rem);
+    font-size: 40px;
     letter-spacing: 0;
   }
 }
