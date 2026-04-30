@@ -91,7 +91,7 @@
   background:
     radial-gradient(circle at 50% 45%, rgba(178, 206, 201, 0.18), transparent 34%),
     #fcffff;
-  aspect-ratio: 764 / 500;
+  aspect-ratio: 884/500;
 
   &::after {
     content: "";
@@ -107,7 +107,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100%, calc(100% * 1.527));
+  width: 100%;
   height: max(100%, calc(100% / 1.527));
   border: 0;
   opacity: 0;
